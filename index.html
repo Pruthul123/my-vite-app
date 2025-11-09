@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madhav Sweets Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles to approximate the Shadcn/ui look and feel */
+        .bg-background { background-color: #ffffff; }
+        .text-foreground { color: #000000; }
+        .text-muted-foreground { color: #6b7280; } /* gray-500 */
+        .bg-primary { background-color: #ef4444; } /* red-500 for a sweet shop feel */
+        .text-primary-foreground { color: #ffffff; }
+        .bg-secondary { background-color: #f3f4f6; } /* gray-100 */
+        .text-secondary-foreground { color: #1f2937; } /* gray-800 */
+        .bg-card { background-color: #ffffff; }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1); }
+        .rounded-lg { border-radius: 0.5rem; }
+
+        /* Style for the Menu Item Card */
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px dashed #e5e7eb; /* Subtle separator */
+        }
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        /* Simulate the TabsList for a better visual structure */
+        .tabs-list {
+            background-color: #f3f4f6;
+            border-radius: 0.5rem;
+            padding: 0.25rem;
+        }
+        .tabs-trigger {
+            background-color: #ffffff;
+            color: #1f2937;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+    </style>
+    <script>
+        // Data from your React component
+        const menuData = {
+            specialItem: [
+                { name: "Buttermilk (500gm)", price: "18" },
+                { name: "Mango Ras", price: "-" },
+            ],
+            mainMenuItems: [
+                { name: "Kesar Peda", price: "₹330/kg" },
+                { name: "Malaai Peda", price: "₹330/kg" },
+                { name: "Rajvadi Peda", price: "₹330/kg" },
+                { name: "Fensi Kesar Peda", price: "₹330/kg" },
+                { name: "Madhav Peda", price: "₹330/kg" },
+                { name: "Thabadi Peda", price: "₹350/kg" },
+                { name: "Dudh No Halvo", price: "₹330/kg" },
+                { name: "Mohanthal", price: "₹330/kg" },
+                { name: "Toparapak", price: "₹330/kg" },
+                { name: "Churama Ladu", price: "₹330/kg" },
+                { name: "Besan Ladu", price: "₹330/kg" },
+                { name: "Motichur Ladu", price: "₹190/kg" },
+                { name: "Bundi Ladu", price: "₹190/kg" },
+            ],
+            premiumItems: [
+                { name: "Kaju Katari", price: "₹710/kg" },
+                { name: "Kesar Katari", price: "₹730/kg" },
+                { name: "Pista Roll", price: "₹750/kg" },
+                { name: "Anjir Roll", price: "₹750/kg" },
+                { name: "Anjir Patra", price: "₹750/kg" },
+                { name: "Dryfruit Katari", price: "₹750/kg" },
+            ],
+            barfiItems: [
+                { name: "Malaai Barfi", price: "₹370/kg" },
+                { name: "Chocolate Barfi", price: "₹370/kg" },
+                { name: "Kesar Barfi", price: "₹370/kg" },
+                { name: "Three In One Barfi", price: "₹370/kg" },
+                { name: "Malaai Mataka", price: "₹390/kg" },
+                { name: "Malaai Toss", price: "₹390/kg" },
+                { name: "Malaai Surajmukhi", price: "₹390/kg" },
+                { name: "Gulakan Katori", price: "₹390/kg" },
+                { name: "Mava Roll", price: "₹390/kg" },
+            ],
+            gulabJamunItems: [ // Renamed from specialItems in your original code to avoid conflict
+                { name: "Gulab Jambu", price: "₹10/pc" },
+                { name: "Kalajam", price: "₹10/pc" },
+                { name: "Basundi", price: "₹230" },
+            ],
+            shreekhands: [
+                { name: "American Nuts", price: "₹220" },
+                { name: "Kajudraks", price: "₹220" },
+                { name: "Kesar Rajbhog", price: "₹220" },
+                { name: "SP. Madhav", price: "₹220" },
+                { name: "Mango", price: "₹210" },
+                { name: "Green Pista", price: "₹210" },
+                { name: "Kaju Anjir", price: "₹210" },
+                { name: "Kesar Pista", price: "₹210" },
+            ],
+            drinks: [
+                { name: "Kesar Lassi", price: "₹100" },
+                { name: "Mango Lassi", price: "₹100" },
+                { name: "Gulab Lassi", price: "₹100" },
+            ],
+        };
+
+        // Function to render menu items
+        function renderMenuSection(title, items, columns = 2) {
+            let html = `
+                <div class="space-y-4">
+                    <h3 class="text-2xl font-bold text-foreground border-b-2 border-primary pb-1">${title}</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-${columns} gap-x-8 gap-y-2">
+            `;
+
+            items.forEach(item => {
+                html += `
+                    <div class="menu-item">
+                        <span class="text-lg text-foreground font-medium">${item.name}</span>
+                        <span class="text-lg font-semibold text-primary">${item.price}</span>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                </div>
+            `;
+            return html;
+        }
+
+        // Function to render all menu sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabsContent = document.getElementById('tabs-content');
+            if (tabsContent) {
+                tabsContent.innerHTML = `
+                    ${renderMenuSection("Special Items", menuData.specialItem, 2)}
+                    ${renderMenuSection("Traditional Sweets", menuData.mainMenuItems, 2)}
+                    ${renderMenuSection("Premium Sweets", menuData.premiumItems, 2)}
+                    ${renderMenuSection("Barfi Collection", menuData.barfiItems, 2)}
+                    ${renderMenuSection("Gulab Jambu & More", menuData.gulabJamunItems, 2)}
+                    ${renderMenuSection("Shreekhand Varieties", menuData.shreekhands, 2)}
+                    ${renderMenuSection("Drinks & Beverages", menuData.drinks, 2)}
+                `;
+            }
+        });
+    </script>
+</head>
+<body class="min-h-screen bg-background">
+    <header class="bg-secondary text-secondary-foreground py-4 shadow-sm">
+        <div class="container mx-auto px-4">
+            <h1 class="text-xl font-bold">Madhav Sweets</h1>
+        </div>
+    </header>
+    
+    <main class="container mx-auto px-4 py-8">
+        <div class="text-center mb-10">
+            <h2 class="text-4xl font-extrabold text-foreground mb-3 tracking-tight">
+                Welcome to **Madhav Sweets** 🍬
+            </h2>
+            <p class="text-muted-foreground text-lg">
+                Ashvinbhai Patel | All sweets at **wholesale prices**
+            </p>
+        </div>
+
+        <div class="w-full">
+            <div class="tabs-list grid w-full grid-cols-1 mb-8">
+                <div class="tabs-trigger">Main Menu</div>
+            </div>
+            
+            <div id="tabs-content" class="space-y-10">
+                </div>
+
+            <div class="mt-8">
+                <p class="text-muted-foreground text-sm mt-4 text-center">
+                    નોંધ: ફેન્સી બોક્સમાં અને ગિફ્ટ પેકિંગ કરી આપવામાં આવશે. તેનો ચાર્જ અલગ રહેશે.
+                </p>
+                <p class="text-muted-foreground text-sm text-center">
+                    (Note: Fancy box and gift packing available at **additional charges**)
+                </p>
+            </div>
+        </div>
+
+        <div class="mt-12 text-center bg-card rounded-lg p-6 shadow-xl border border-gray-100">
+            <h3 class="text-2xl font-bold text-foreground mb-3">Get in Touch 👋</h3>
+            <p class="text-muted-foreground mb-5">For orders and inquiries, please contact us directly.</p>
+            <a 
+                href="tel:8128151100" 
+                class="inline-block bg-primary text-primary-foreground px-8 py-4 rounded-xl font-extrabold text-xl shadow-lg hover:bg-red-600 transition-colors"
+            >
+                📞 Call: 8128151100
+            </a>
+            <p class="text-base text-muted-foreground mt-4">**Ashvinbhai Patel**</p>
+        </div>
+    </main>
+
+    <footer class="bg-secondary text-secondary-foreground py-6 mt-12">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm">© 2024 Madhav Sweets. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
